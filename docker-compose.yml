@@ -1,0 +1,21 @@
+services:
+  mongo:
+    image: mongo:7
+    volumes: [mongo-data:/data/db]
+  redis:
+    image: redis:7-alpine
+  backend:
+    build: ./backend
+    environment:
+      PORT: "8080"
+      MONGO_URL: mongodb://mongo:27017
+      REDIS_URL: redis://redis:6379
+      ZV_KEK_HEX: ${ZV_KEK_HEX:?set ZV_KEK_HEX in .env (openssl rand -hex 32)}
+      ZV_DEV_USERS: ${ZV_DEV_USERS:?set ZV_DEV_USERS in .env}
+    ports: ["8080:8080"]
+    depends_on: [mongo, redis]
+  ml-service:
+    build: ./ml-service
+    ports: ["8000:8000"]
+volumes:
+  mongo-data:

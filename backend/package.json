@@ -1,0 +1,19 @@
+{
+  "name": "zerovault-backend",
+  "version": "0.1.0",
+  "description": "ZeroVault Nexus vault engine: envelope encryption, JIT leases, hash-chained audit",
+  "main": "src/server.js",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.1.0",
+    "ioredis": "^5.4.1",
+    "mongodb": "^6.8.0"
+  }
+}
